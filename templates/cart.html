@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Craftopia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Cart Page Container */
+        .cart-page {
+            width: 80%;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative; /* Added for positioning Buy All button */
+        }
+
+        /* Title */
+        .title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            font-weight: 600;
+        }
+
+        /* Product Display */
+        td img {
+            width: 80px;
+            height: auto;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+
+        td div {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .cart-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .buy-button, .remove-button {
+            display: inline-block;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 5px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .buy-button {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .buy-button:hover {
+            background-color: #218838;
+        }
+
+        .remove-button {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .remove-button:hover {
+            background-color: #c82333;
+        }
+
+        /* Summary */
+        .summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-items {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .buy-all-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            font-weight: 500;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .buy-all-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cart-page {
+                width: 95%;
+            }
+
+            td div {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cart-buttons {
+                flex-direction: column;
+            }
+
+            .summary {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .buy-all-button {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% load static %}
+    {% include 'navbar.html' %}
+    
+    <div class="cart-page">
+        <h2 class="title">Your Cart</h2>
+        
+        {% if cart_items %}
+        <form method="POST" action="{% url 'place_order_all' %}">
+            {% csrf_token %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>
+                            <div>
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="100px" height="auto">
+                                <p>{{ item.product.name }}</p>
+                            </div>
+                        </td>
+                        <td>{{ item.product.price }}</td>
+                        <td>
+                            {% if item.product.id %}
+                                <a href="{% url 'place_order' item.product.id %}" class="buy-button">Buy</a>
+                                <a href="{% url 'remove_from_cart' item.product.id %}" class="remove-button">Remove</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="summary">
+                <p class="total-items"><strong>Total Items:</strong> {{ cart_items|length }}</p>
+                <button type="submit" class="buy-all-button">Buy All</button>
+            </div>
+        </form>
+        {% else %}
+        <p>Your cart is empty!</p>
+        {% endif %}
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Get the stored scroll position from localStorage
+            let savedScrollPosition = localStorage.getItem("productPageScroll");
+        
+            // Restore scroll position if available
+            if (savedScrollPosition) {
+                window.scrollTo(0, parseInt(savedScrollPosition));
+            }
+        
+            // Save the scroll position before leaving the page
+            window.addEventListener("beforeunload", function () {
+                localStorage.setItem("productPageScroll", window.scrollY);
+            });
+        });
+        
+    </script>        
+</body>
+</html>

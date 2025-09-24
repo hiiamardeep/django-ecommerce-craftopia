@@ -1,0 +1,103 @@
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Space between buttons */
+    margin-top: 20px;
+}
+
+.profile-actions .btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.profile-actions .btn:hover {
+    background-color: #0056b3;
+}
+
+.logout-container {
+    margin-top: 20px;
+}
+
+.logout-container .btn-logout {
+    background-color: #dc3545;
+}
+
+.logout-container .btn-logout:hover {
+    background-color: #c82333;
+}
+
+
+
+
+
+.cart-page * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+}
+.profile-page .contain {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.profile-page .profile-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: auto;
+    margin: auto;
+}
+
+.profile-page .profile-header h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.profile-page .profile-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.profile-page .profile-picture {
+    text-align: center;
+    flex-basis: 30%;
+}
+
+.profile-page .profile-details {
+    flex-basis: 65%;
+}
+
+.profile-page .profile-details h3 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.profile-page .profile-details p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 5px;
+}
+

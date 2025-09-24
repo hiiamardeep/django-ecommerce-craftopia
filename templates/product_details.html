@@ -1,0 +1,243 @@
+{% load cart_filters %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Craftopia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+    
+    <style>
+        /* Body and Page Layout */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .product-detail-page {
+            display: flex;
+            justify-content: space-between;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .product-gallery {
+            flex: 1;
+            margin-right: 30px;
+            text-align: center;
+        }
+
+        .product-gallery .main-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-info {
+            flex: 1.5;
+            max-width: 500px;
+        }
+
+        .product-info .product-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .product-info .product-price {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+
+        .product-info .product-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .product-rating {
+            margin-bottom: 20px;
+        }
+
+        .product-rating i {
+            color: #fbc02d;
+        }
+
+        .product-actions form {
+            margin-top: 30px;
+        }
+
+        .add-to-cart, .buy-now {
+            background-color: #2575fc;
+            color: #fff;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            width: 100%;
+            margin-bottom: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-to-cart:hover, .buy-now:hover {
+            background-color: #4c8bf5;
+        }
+
+        #toast {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 50px;
+            background: #4caf50; /* A vibrant green color */
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInOut 4s ease-in-out forwards;
+        }
+
+        /* Success icon inside the toast */
+        #toast i {
+            margin-right: 10px;
+            vertical-align: middle;
+            font-size: 20px;
+        }
+
+        /* Animation for fade-in and fade-out */
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            10%, 90% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive Styling */
+        @media (max-width: 768px) {
+            .product-detail-page {
+                flex-direction: column;
+                align-items: center;
+                padding: 15px;
+            }
+
+            .product-gallery, .product-info {
+                flex: none;
+                max-width: 100%;
+                margin-bottom: 30px;
+            }
+
+            .product-title {
+                font-size: 1.5rem;
+            }
+
+            .product-price {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% load static %}
+    <!-- Include navbar -->
+    {% include 'navbar.html' %}
+
+    {% if messages %}
+    <div id="toast">
+        {% for message in messages %}
+        <div class="alert alert-success" style="color: green; font-weight: bold; margin: 10px 0;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="product-detail-page">
+        <!-- Product Gallery -->
+        <div class="product-gallery">
+            <div class="main-image">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" width="400">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+            <h1 class="product-title">{{ product.name }}</h1>
+            <p class="product-price"><strong>Price:</strong> ${{ product.price }}</p>
+            <p class="product-description"><strong>Description:</strong> {{ product.description }}</p>
+
+            <!-- Display Product Rating -->
+            <div class="product-rating">
+                <p>Rating: 
+                    {% for i in product.rating|to %}
+                    {% if i <= product.rating %}
+                    <i class="fa fa-star"></i>  <!-- Full Star -->
+                    {% else %}
+                    <i class="fa fa-star-o"></i>  <!-- Empty Star -->
+                    {% endif %}
+                    {% endfor %}
+                </p>
+            </div>
+
+            {% if not user.is_staff %}
+            <div class="product-actions">
+                <!-- Add to Cart Button -->
+                <form method="post" action="{% url 'add_to_cart' product.id %}?product_id={{ product.id }}">
+                    {% csrf_token %}
+                    <button class="add-to-cart">Add to Cart</button>
+                </form>
+
+                <!-- Buy Now Button -->
+                <form action="{% url 'place_order' product.id %}" method="POST">
+                    {% csrf_token %}
+                    <button class="buy-now">Buy Now</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for Showing Toast Notification
+        const toast = document.getElementById('toast');
+        if (toast) {
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000); // Hide after 3 seconds
+        }
+    </script>
+
+</body>
+
+</html>

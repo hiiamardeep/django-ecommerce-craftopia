@@ -1,0 +1,33 @@
+.product-page .col-4 button, .product-page .col-10 button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    
+}
+
+/* Buy Now Button */
+.product-page .col-4 .buy-now-btn, .product-page .col-10 .buy-now-btn {
+    background-color: #0288d1; /* Blue for Buy Now */
+    color: white;
+}
+
+.product-page .col-4 .buy-now-btn:hover, .product-page .col-10 .buy-now-btn:hover {
+    background-color: #e64a19;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(255, 87, 34, 0.6);
+}
+
+/* Add to Cart Button */
+.product-page .col-4 .add-to-cart-btn, .product-page .col-10 .add-to-cart-btn {
+    background-color: #4caf50; /* Green for Add to Cart */
+    color: white;
+}
+
+.product-page .col-4 .add-to-cart-btn:hover, .product-page .col-10 .add-to-cart-btn:hover {
+    background-color: #388e3c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(76, 175, 80, 0.6);
+}

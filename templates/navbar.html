@@ -1,0 +1,64 @@
+{% load static %}
+<style>
+    .cart-badge {
+        position: absolute;
+        top: -25px;
+        right: -10px;
+        background: red;
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+<link rel="stylesheet" href="/static/css/navbar-style.css">
+
+<div class="header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="{% url 'home' %}">
+                    <img src="{% static 'images/logo1.png' %}" alt="logo" width="140px">
+                </a>
+                
+            </div>
+            <nav>
+                
+                    <ul>
+                        {% if user.is_staff %}
+                            <!-- Options for Admin -->
+                            <li><a href='/admin/' title="Admin Page"><img src="/static/images/admin.png" alt="Admin Logo"></a></li>
+                            <li><a href="{% url 'product' %}" title="Product"><img src="/static/images/cubes.png" alt="Product Logo"></a></li>
+                            <li><a href="{% url 'category' %}" title="Category"><img src="/static/images/apps.png" alt="Category Logo"></a></li>
+                            <li><a href="{% url 'logout' %}" title="Logout" ><img src="/static/images/logout.png" alt="Logout Logo"></a></li>
+                        {% else %}
+                            <ul id="MenuItems">
+                                
+                                <li><a href="{% url 'home' %}" title="Home" ><img src="/static/images/home.png" alt="Home Logo"></a></li>
+                                <li><a href="{% url 'product' %}" title="Product"><img src="/static/images/cubes.png" alt="Product Logo"></a></li>
+                                <li><a href="{% url 'category' %}" title="Category"><img src="/static/images/apps.png" alt="Category Logo"></a></li>
+                                <li><a href="{% url 'about' %}" title="About"><img src="/static/images/about.png" alt="About Logo"></a></li>
+                                {% if user.is_authenticated %}
+                                <li class="cart-icon"><a href="{% url 'cart' %}" title="Cart" ><img src="\static\images\icons8-cart-24.png" alt="Cart" ></a></li>
+                                
+                                <div class="cart-badge">{{ cart_items|length }}</div>
+
+                                {% endif %}
+                                {% if user.is_authenticated %}
+                                <li><a href="{% url 'profile' %}" title="Profile"><img src="/static/images/user.png" alt="User Logo"></a></li>
+                                {% endif %}
+                                {% if not user.is_authenticated %}
+                                    <li><a href="{% url 'account' %}" title="Account"><img src="/static/images/account.png" alt="Account Logo"></a></li>
+                                {% endif %}
+                            </ul>
+                        {% endif %}
+                
+            </nav>
+        </div>
+    </div>
+</div>

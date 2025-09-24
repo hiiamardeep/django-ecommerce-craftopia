@@ -1,0 +1,60 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="/static/css/order.css">
+        <script>
+            function toggleDetails(orderId) {
+                let detailsDiv = document.getElementById("details-" + orderId);
+                if (detailsDiv.style.display === "none") {
+                    detailsDiv.style.display = "block";
+                } else {
+                    detailsDiv.style.display = "none";
+                }
+            }
+        </script>
+    </head>
+
+    <body>
+        {% load static %}
+        {% include 'navbar.html' %}
+        <header>
+            <h1>My Orders</h1>
+        </header>
+        <div class="container">
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-image">
+                    <img src="{{ order.product.image.url }}" alt="Product Image">
+                </div>
+                <div class="order-details">
+                    <h2>{{ order.product.name }}</h2>
+                    <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+                    <p><strong>Price:</strong> ${{ order.total_price }}</p>
+                    <p><strong>Order Date:</strong> {{ order.order_date }}</p>
+                    <p><strong>Delivery:</strong> Expected in 7 days</p>
+                </div>
+                
+                <div class="order-actions">
+                    <button onclick="toggleDetails({{ order.id }})">Details</button>
+                    
+                    {% if order.status != 'canceled' %}                     
+                        <a href="{% url 'cancel_order' order.id %}"><button>Cancel Order</button></a>
+                    {% else %}
+                        <p>Order canceled</p>
+                        <form action="{% url 'delete_order' order.id %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" style="background-color: red; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer;">Delete Order</button>
+                        </form>
+                    {% endif %}
+                </div>
+
+                <!-- Order Details Section (Initially Hidden) -->
+                <div id="details-{{ order.id }}" style="display: none; margin-top: 10px; border-top: 1px solid #ddd; padding-top: 10px;">
+                    <p><strong>Payment Method: COD</strong> </p>
+                </div>
+            </div>
+            {% empty %}
+                <p>No orders found.</p>
+            {% endfor %}
+        </div>
+    </body>
+</html>

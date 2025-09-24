@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craftopia | Ecommerce Website Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/index-style.css">
+    <style>
+        #toast {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 50px;
+            background: #4caf50; /* A vibrant green color */
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInOut 4s ease-in-out forwards;
+        }
+
+        /* Success icon inside the toast */
+        #toast i {
+            margin-right: 10px;
+            vertical-align: middle;
+            font-size: 20px;
+        }
+
+        /* Animation for fade-in and fade-out */
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            10%, 90% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+
+<body style="margin-left:20px;">
+    
+        {% load static %}
+        {% include 'navbar.html' %}
+        {% if user.is_authenticated %}
+            <h2>Welcome, {{ user.username }}!</h2>
+        {% else %}
+        <h1>Welcome, Guest!</h1>
+        {% endif%}
+        {% if messages %}
+            <div id="toast">
+                {% for message in messages %}
+                    <div class="alert alert-success" style="color: green; font-weight: bold; margin: 10px 0;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <script>
+            // JavaScript for showing the toast notification
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.style.display = 'block';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 3000); // Hide after 3 seconds
+            }
+        </script>
+        <!-- Index Page Wrapper -->
+        <div class="index-page">
+            <!-- Main Section -->
+            <div class="row">
+                <div class="col-2">
+                    <h1>Where Every Craft <br> Tells a Story!</h1>
+                    <h3>Step into a world where craft, art, and handmade treasures converge, bringing timeless beauty to your life. <br>
+                        Embrace the charm of pieces created with care, passion, and expert craftsmanship.</h3>
+                    <a href="{% url 'product' %}" class="btn">Explore Now &#8594;</a>
+                </div>
+                <div class="col-2">
+                    <img src='static/images/heart1.png' alt="Handmade Craft">
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+
+
+
+            <!-- Gallery Section -->
+            <div class="small-container">
+                <h2 class="title">Gallery</h2>
+                <div class="row">
+                    <div class="col-4">
+                        <img src="static/images/ceramic-jar-7250712_1280.jpg" alt="Craft Item 1">
+                    </div>
+                    <div class="col-4">
+                        <img src="static/images/gallery-2.png" alt="Craft Item 2">
+                    </div>
+                    <div class="col-4">
+                        <img src="static/images/gallery-3.png" alt="Craft Item 3">
+                    </div>
+                    <div class="col-4">
+                        <img src="static/images/img.jpg" alt="Craft Item 4">
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <!-- Footer -->
+            <div>
+                {% include 'footer.html' %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+        function menutoggle() {
+            if (MenuItems.style.maxHeight == "0px") {
+                MenuItems.style.maxHeight = "200px";
+            } else {
+                MenuItems.style.maxHeight = "0px";
+            }
+        }
+    </script>
+</body>
+
+</html>

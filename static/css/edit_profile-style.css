@@ -1,0 +1,56 @@
+/* Apply Flipkart-like styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f1f3f6; /* Flipkart's background */
+    margin: 0;
+    padding: 0;
+}
+
+/* Centering the profile edit card */
+.edit-profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Profile edit card (like Flipkart settings page) */
+.edit-profile-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    text-align: center;
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Input fields */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Submit button */
+button {
+    background-color: #fb641b; /* Flipkart orange */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 500;
+}
+
+button:hover {
+    background-color: #e65100;
+}

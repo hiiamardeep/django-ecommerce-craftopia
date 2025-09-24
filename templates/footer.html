@@ -1,0 +1,177 @@
+<!-- Footer -->
+{% load static %}
+<div class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="footer-col-1">
+                <!-- Optional placeholder for additional content -->
+            </div>
+            <div class="footer-col-2">
+                <img src='static/images/logo1.png' alt="Craftopia Logo">
+                <p>Our purpose is to sustainably make the pleasure and benefits of crafts accessible to everyone.</p>
+            </div>
+            <div class="footer-col-3">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Phone: +91-9876543210</li>
+                    <li>Email: <a href="mailto:craftopia@gmail.com">craftopia@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="footer-col-4">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                    <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+                    <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+/* Footer Styles */
+.footer {
+    background: linear-gradient(135deg, #F5F7FA 0%, #D4E0E7 100%);
+    color: #444;
+    padding: 40px 20px; /* Reduced padding for less height */
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    text-align: center; /* Centered text for the footer */
+}
+
+.footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.footer .row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px; /* Reduced gap for less space between columns */
+    text-align: center;
+    align-items: flex-start; /* Align columns at the top */
+}
+
+.footer-col-1, .footer-col-2, .footer-col-3, .footer-col-4 {
+    flex: 1 1 22%;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Align content to the start of each column */
+    padding: 10px;
+}
+
+.footer-col-2 img {
+    width: 180px; /* Slightly smaller image size */
+    margin-bottom: 15px; /* Reduced margin below the logo */
+    opacity: 0.9;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-col-2 img:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.footer h3 {
+    font-size: 20px; /* Reduced font size */
+    font-weight: 700;
+    color: #2C3E50;
+    margin-bottom: 10px; /* Reduced margin below heading */
+    letter-spacing: 1px;
+    text-align: center; /* Centered text */
+}
+
+.footer p {
+    color: #7F8C8D;
+    font-size: 16px; /* Reduced font size */
+    line-height: 1.6; /* Reduced line height for better compactness */
+    margin-bottom: 15px; /* Reduced bottom margin */
+    max-width: 300px; /* Narrowed the max width */
+    margin: 0 auto;
+    text-align: center; /* Centered paragraph text */
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer ul li {
+    font-size: 14px; /* Reduced font size */
+    margin-bottom: 10px; /* Reduced margin between items */
+    color: #7F8C8D;
+    text-align: center; /* Centered list items */
+}
+
+.footer ul li a {
+    color: #3498DB;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer ul li a:hover {
+    color: #2980B9;
+    transform: translateY(-3px);
+}
+
+.footer .footer-col-4 ul {
+    display: flex;
+    gap: 20px; /* Reduced gap for social media links */
+    justify-content: center;
+}
+
+.footer .footer-col-4 ul li a {
+    font-size: 16px; /* Slightly smaller social media icons */
+    color: #3498DB;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer .footer-col-4 ul li a:hover {
+    color: #2980B9;
+    transform: translateY(-3px);
+}
+
+.footer .footer-col-4 ul li a:active {
+    transform: scale(0.95);
+}
+
+/* Media Query for smaller screens */
+@media (max-width: 768px) {
+    .footer .row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-col-1, .footer-col-2, .footer-col-3, .footer-col-4 {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+    }
+
+    .footer-col-2 img {
+        width: 150px; /* Further reduce image size for smaller screens */
+    }
+
+    .footer h3 {
+        font-size: 18px; /* Reduced heading font size */
+    }
+
+    .footer p {
+        font-size: 14px; /* Reduced font size for paragraph */
+    }
+
+    .footer ul li {
+        font-size: 12px; /* Reduced font size for list items */
+    }
+}
+
+</style>

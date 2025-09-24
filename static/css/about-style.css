@@ -1,0 +1,156 @@
+/* General Reset */
+.about-page * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* Container Styling */
+.about-page .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Section Styling */
+.about-section {
+    background-color: #fff;
+    padding: 40px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+}
+
+/* Headings Styling */
+.about-section h1, 
+.about-section h2 {
+    color: #ff523b;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.about-section h1 {
+    font-size: 36px;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.about-section h2 {
+    font-size: 28px;
+}
+
+/* Paragraph Styling */
+.about-section p {
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: #555;
+}
+
+/* List Styling */
+.about-section ul {
+    list-style-type: none;
+    margin: 20px 0;
+    padding-left: 20px;
+}
+
+.about-section ul li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.about-section ul li::before {
+    content: "✔";
+    color: #ff523b;
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* Footer Styling */
+.footer {
+    background-color: #333;
+    color: #fff;
+    padding: 40px 20px;
+    margin-top: 40px;
+}
+
+.footer h3 {
+    color: #ff523b;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.footer p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer ul li {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.footer ul li:hover {
+    color: #ff523b;
+    cursor: pointer;
+}
+
+.footer .app-logo img {
+    width: 120px;
+    margin-right: 10px;
+    margin-top: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .about-section h1 {
+        font-size: 28px;
+    }
+
+    .about-section h2 {
+        font-size: 22px;
+    }
+
+    .about-section p, 
+    .footer p, 
+    .footer ul li {
+        font-size: 14px;
+    }
+
+    .footer .app-logo img {
+        width: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-section, 
+    .footer {
+        padding: 20px 10px;
+    }
+
+    .about-section h1 {
+        font-size: 24px;
+    }
+
+    .about-section h2 {
+        font-size: 18px;
+    }
+}

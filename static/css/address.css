@@ -1,0 +1,115 @@
+/* General body and page layout */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f1f3f6;
+}
+
+/* Main container for managing addresses */
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+/* Heading style */
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Address list container */
+.address-list {
+    margin-bottom: 20px;
+}
+
+/* Address item card */
+.address-item {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    position: relative;
+    background-color: #fafafa;
+}
+
+/* Address heading and details */
+.address-item h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #333;
+}
+
+.address-item p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Address actions section (buttons) */
+.address-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Button styles */
+.btn {
+    padding: 8px 15px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Edit button */
+.btn-edit {
+    background-color: #2874f0;
+    color: white;
+    border: none;
+}
+
+.btn-edit:hover {
+    background-color: #165bca;
+}
+
+/* Delete button */
+.btn-delete {
+    background-color: #f44336;
+    color: white;
+    border: none;
+}
+
+.btn-delete:hover {
+    background-color: #d32f2f;
+}
+
+/* Add new address button */
+.add-address {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.add-address button {
+    background-color: #2874f0;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.add-address button:hover {
+    background-color: #165bca;
+}

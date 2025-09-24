@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancel Order</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .reason-list {
+            margin: 20px 0;
+        }
+
+        .reason-list label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .other-option {
+            margin-top: 15px;
+            display: none; /* Hidden by default */
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-submit {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cancel Order</h1>
+        <form id="cancelForm" method="POST">
+            {% csrf_token %}
+            <div class="reason-list">
+                <label>
+                    <input type="radio" name="reason" value="Product is damaged" required>
+                    Product is damaged
+                </label>
+                <label>
+                    <input type="radio" name="reason" value="Ordered by mistake">
+                    Ordered by mistake
+                </label>
+                <label>
+                    <input type="radio" name="reason" value="Delivery was delayed">
+                    Delivery was delayed
+                </label>
+                <label>
+                    <input type="radio" name="reason" value="Other" id="otherRadio">
+                    Other
+                </label>
+            </div>
+
+            <!-- Hidden text area for "Other" option -->
+            <div class="other-option" id="otherInputContainer">
+                <label for="otherReason">Please specify your reason:</label>
+                <textarea id="otherReason" name="otherReason" rows="3" placeholder="Enter your reason here..."></textarea>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="btn-submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const otherRadio = document.getElementById('otherRadio');
+        const otherInputContainer = document.getElementById('otherInputContainer');
+        const cancelForm = document.getElementById('cancelForm');
+
+        // Show or hide the "Other" input field when the "Other" option is selected
+        cancelForm.addEventListener('change', () => {
+            if (otherRadio.checked) {
+                otherInputContainer.style.display = 'block'; // Show text area
+            } else {
+                otherInputContainer.style.display = 'none'; // Hide text area
+                document.getElementById('otherReason').value = ''; // Clear the input
+            }
+        });
+
+        // Handle form submission
+
+    </script>
+</body>
+</html>

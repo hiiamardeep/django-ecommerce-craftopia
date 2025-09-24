@@ -1,0 +1,80 @@
+/* Button Styles */
+.btn-edit {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-edit:hover {
+  background-color: #0056b3;
+}
+
+.logout-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #dc3545;
+  border: none;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #c82333;
+}
+
+
+.cart-buttons {
+  display: flex;
+  gap: 15px; /* Space between buttons */
+  justify-content: flex-end; /* Align buttons to the right */
+  align-items: center;
+  margin: 20px 0;
+}
+
+.buy-button {
+  background-color: #0288d1; /* Blue for Buy Now */
+  color:  rgb(255, 255, 255);
+  border: none;
+  border-radius: 5px;
+  padding: 10px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.buy-button:hover {
+  background-color: #0277bd; /* Slightly darker blue */
+}
+
+.remove-button {
+  background-color: #d32f2f; /* Red for Remove */
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.remove-button:hover {
+  background-color: #c62828; /* Slightly darker red */
+  transform: scale(1.05); /* Slight zoom on hover */
+}

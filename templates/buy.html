@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Product</title>
+    <link rel="stylesheet" href="/static/css/buy.css">
+</head>
+<body>
+    {% load static %}
+    {% include 'navbar.html' %}
+    
+    <div class="buy-product-container">
+        <h1 class="checkout-heading">Checkout</h1>
+        <div class="product-details">
+            <h3>Product Details</h3>
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+            <h2>Product: {{ product.name }}</h2>
+            <p class="product-price">Price: {{ product.price }}</p>
+            <p class="product-description">Description: {{ product.description }}</p>
+        </div>
+
+        <div class="delivery-address">
+            {% if address %}
+                <h2>Delivery Address</h2>
+                <p>{{ address.full_name }}</p>
+                {% if address %}
+
+                    <a href="{% url 'edit_address' address.id %}?product_id={{ product.id }}" class="edit-address-btn">
+                        Update Address
+                    </a>
+                {% endif %}
+            {% else %}
+                <p style="color: red;">You haven't added an address yet. Please add your address </P>
+                <a href="{% url 'add_address' %}?product_id={{ product.id }}" class="edit-address-btn">Add a new address</a>
+            {% endif %}
+        </div>
+        
+        <div class="purchase-actions">
+            {% if address.full_name %}
+                <form method="post" action="{% url 'place_order' product.id  %}">
+                    {% csrf_token %}
+                    <h2>Payment Method</h2>
+                    <label>Cash on Delivery</label><br><br>
+                    <input type="hidden" name="address_id" value="{{ address.id }}">
+                    <button type="submit" class="buy-now-btn">Place Order</button>
+                </form> 
+            {% endif %}  
+        </div>
+    </div>
+
+
+</body>
+</html>

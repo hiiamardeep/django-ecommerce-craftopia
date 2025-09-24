@@ -1,0 +1,223 @@
+/* Global Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f4f4f4;
+}
+
+/* Index Page Specific Styles */
+.index-page .row {
+    display: flex;
+    justify-content: space-between;
+    margin: 40px 0;
+}
+
+.index-page .col-2 {
+    flex: 1;
+}
+
+.index-page .col-2 h1 {
+    font-size: 36px;
+    color: #333;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.index-page .col-2 p {
+    color: #777;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.index-page .btn {
+    background-color: #ff5722;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.index-page .btn:hover {
+    background-color: #e64a19;
+}
+
+.index-page .col-2 img {
+    width: 100%;
+    max-width: 500px;
+    object-fit: cover;
+}
+
+/* Categories Section */
+.category-section {
+    padding: 50px 0;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.category-section h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #333;
+    font-weight: 600;
+}
+
+.category-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Center the items */
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.category-item {
+    background-color: #f2f2f2;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+    width: 250px; /* Set a fixed width for each category item */
+    margin-bottom: 20px; /* Add space between rows */
+}
+
+.category-item:hover {
+    transform: translateY(-10px);
+}
+
+.category-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.category-item h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin: 15px 0;
+    padding: 10px;
+}
+
+
+/* Gallery Section */
+.small-container {
+    width: 90%;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.title {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-weight: 600;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.col-4 {
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.col-4 img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.col-4 img:hover {
+    transform: scale(1.05);
+}
+
+
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .index-page .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .category-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer {
+        padding: 40px 0;
+    }
+
+    .footer-col-1, .footer-col-2, .footer-col-3, .footer-col-4 {
+        text-align: center;
+    }
+
+    .footer-col-2 img {
+        width: 120px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .col-4 img {
+        width: 100%;
+        height: auto;
+    }
+
+    .footer-col-2 img {
+        width: 100px;
+    }
+}
+
+#toast {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 50px;
+    background: #4caf50; /* A vibrant green color */
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeInOut 4s ease-in-out forwards;
+}
+
+/* Success icon inside the toast */
+#toast i {
+    margin-right: 10px;
+    vertical-align: middle;
+    font-size: 20px;
+}
+
+/* Animation for fade-in and fade-out */
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    10%, 90% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}

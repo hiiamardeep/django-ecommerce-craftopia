@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order</title>
+    <link rel="stylesheet" href="/static/css/place-order.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .contain {
+            max-width: 900px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            margin: 20px 0 10px;
+            color: #555;
+        }
+        
+        .product-details {
+            padding: 15px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .product-details img {
+            width: 250px; /* Set a fixed width */
+            height: auto; /* Maintain aspect ratio */
+            object-fit: cover; /* Ensure image is cropped properly */
+            border-radius: 8px; /* Optional: Adds rounded corners */
+            margin-bottom: 15px; /* Space below the image */
+        }
+        .product-details p {
+            margin: 5px 0;
+        }
+        
+        .address-selection label {
+            display: block;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        .address-selection input[type="radio"] {
+            margin-right: 10px;
+        }
+        
+        .address-selection label:hover {
+            border-color: #007bff;
+            background: #f0f8ff;
+        }
+        
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #fff;
+            background: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        .no-address {
+            text-align: center;
+            font-size: 16px;
+            color: #888;
+            margin: 20px 0;
+        }
+        
+        .no-address a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        
+        .no-address a:hover {
+            text-decoration: underline;
+        }
+    
+    </style>
+</head>
+<body>
+    {% load static %}
+    {% include 'navbar.html' %}
+
+    <div class="contain">
+        <h1>Place Your Order</h1>
+
+        <!-- Product Section -->
+        <h3>Product:</h3>
+        <div class="product-details">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <p><strong>{{ product.name }}</strong></p>
+            <p>Price: ₹<span id="unit-price">{{ product.price }}</span></p>
+            <p>Stock Available: {{ product.stock }} units</p>
+        </div>
+
+        <!-- Address Selection -->
+        {% if product.stock > 0 %}
+        <form method="POST">
+            {% csrf_token %}
+            {% if addresses %}
+            <h3>Choose Shipping Address</h3>
+            <div class="address-selection">               
+                {% for address in addresses %}
+                    <label>
+                        <input type="radio" name="address" value="{{ address.id }}" required>
+                        <strong>{{ address.full_name }}</strong><br>
+                        {{ address.address }}<br>
+                        {{ address.city }}, {{ address.state }} - {{ address.pincode }}<br>
+                        Phone: {{ address.phone }}
+                        <div style="text-align: right;">
+                            <a href="{% url 'edit_address' address.id %}?product_id={{ product.id }}" title="Edit">
+                                <img src="/static/images/edit.png" alt="Edit Address">
+                            </a>
+                            <a href="{% url 'delete_address' address.id %}?product_id={{ product.id }}" title="Delete">
+                                <img src="/static/images/delete.png" alt="Delete Address">
+                            </a>
+                        </div>
+                    </label>
+                {% endfor %}              
+            </div>
+            
+            <!-- Quantity Section -->
+            <h4 >Payment Method : Cash On Delivery </h4>
+            <p>
+            <h3>Quantity: <input type="number" id="quantity" name="quantity" min="1" max="{{ product.stock }}" value="1" required></h3>    
+            <h3>
+                Total Price: ₹ 
+                <span id="total-price" style="margin-right: 10px;">{{ product.price }}</span>
+                <button type="submit" class="btn">Place Order</button>
+            </h3></p>
+              
+
+            <!-- Place Order Button -->
+
+        </form>
+        {% else %}
+            <p class="no-address"><strong>No addresses found. </strong><a href="{% url 'add_address' %}?product_id={{ product.id }}">Add a new address</a></p>
+        {% endif %}
+        {% else %}
+            <p class="no-address"><strong> Product Is Out of Stock. </strong><a href="{% url 'product' %}" class="no-address"> Back to Products</a></p>
+        {% endif %}
+        
+    </div>
+
+    <script>
+        // Function to update the total price based on the quantity selected
+        function updatePrice() {
+            var quantity = parseInt(document.getElementById('quantity').value, 10); // Get the quantity value
+            var unitPrice = parseFloat(document.getElementById('unit-price').textContent); // Get the unit price
+            var totalPrice = quantity * unitPrice; // Calculate total price
+            document.getElementById('total-price').textContent = totalPrice.toFixed(2); // Update the total price
+        }
+
+        // Ensure the updatePrice function is triggered on page load and when quantity is changed
+        document.getElementById('quantity').addEventListener('input', updatePrice); // Attach the event listener
+        window.onload = updatePrice; // Call the function on page load
+    </script>
+</body>
+</html>
+

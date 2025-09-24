@@ -1,0 +1,162 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+}
+
+.buy-product-container {
+    
+    width: auto;
+    max-width: 2000px;
+    height: 512px;
+    margin: 2px left;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+
+}
+
+.product-details {
+    width: 900px;
+    height: 350px;
+    position: absolute;
+    top: 300px;
+    left: 75px;
+    text-align: left;
+    margin-bottom: 75px;
+    background-color: #e5d5d5;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.product-details h3 {
+    position: absolute;
+    left : 400px;
+    top : 50px;
+    font-size: 30px;
+    margin-bottom: 10px;
+    text-decoration:underline;
+}
+
+.product-image {
+    left : 25px;
+    top : 15px;
+    position: absolute;
+    width: 250px;
+    height: 300px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.product-description {
+    position: absolute;
+    right : 300px;
+    top : 220px;
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.product-price {
+    position: absolute; 
+    right : 300px;
+    top : 190px;
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.product-details h2 {
+    position: absolute;
+    right : 300px;
+    top : 150px;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+.delivery-address {
+    position: absolute;
+    top: 290px;
+    right: 100px;
+    margin-bottom: 20px;
+    width: 22%;
+    
+}
+
+.delivery-address h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.delivery-address p {
+    font-size: 16px;
+    color: #333;
+    background: #f1f1f1;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.edit-address-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.edit-address-btn:hover {
+    background-color: #0056b3;
+}
+
+.purchase-actions {
+    position: absolute;
+    top: 490px;
+    right: 100px;
+    margin-bottom: 20px;
+    width: 22%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.buy-now-btn, .cancel-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.buy-now-btn {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.buy-now-btn:hover {
+    background-color: #218838;
+}
+
+.cancel-btn {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.cancel-btn:hover {
+    background-color: #c82333;
+}
+.checkout-heading {
+    text-align: center; /* Centers the heading */
+    font-size: 30px; /* Bigger and more prominent font size */
+    font-weight: bold; /* Makes the text bold */
+    color: #2c3e50; /* A dark, modern shade of blue */
+    margin-bottom: 30px; /* Space below the heading */
+    letter-spacing: 1.5px; /* Slight spacing between letters */
+    position: relative; /* For the decorative underline effect */
+    text-transform: uppercase; /* Makes the text uppercase for emphasis */
+}

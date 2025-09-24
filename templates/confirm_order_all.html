@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/profile-style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        p {
+            font-size: 16px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #fff;
+            background: #007bff;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .order-summary {
+            padding: 15px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .shipping-details {
+            padding: 15px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .back-link {
+            text-align: center;
+        }
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+    
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+    
+        .star-rating label {
+            font-size: 30px;
+            color: #ccc;
+            cursor: pointer;
+        }
+    
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input[type="radio"]:checked ~ label {
+            color: gold;
+        }
+    </style>
+</head>
+<body>
+    {% load static %}
+    {% include 'navbar.html' %}
+
+    <div class="container">
+        <h1>Order Confirmation</h1>
+
+        <!-- Order Summary -->
+        <h3>Order Details:</h3>
+        <div class="order-summary">
+            <ul>
+                {% for order in orders %}
+                    <li>
+                        <p><strong>Product: </strong>{{ order.product.name }}</p>
+                        <p><strong>Quantity: </strong>{{ order.quantity }}</p>
+                        <p><strong>Total: ${{ order.total_price }}</p>
+                        <hr>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Shipping Address -->
+        <h3>Shipping Address:</h3>
+        <div class="shipping-details">
+            <strong>{{ orders.0.address }} </strong>
+        </div>
+
+
+        <!-- Back to Home Button -->
+        <div class="back-link">
+            <a href="{% url 'home' %}" class="btn">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

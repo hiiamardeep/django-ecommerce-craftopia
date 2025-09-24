@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Craftopia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/product_btn.css">
+    <link rel="stylesheet" href="/static/css/product-style.css">
+    <style>
+        #toast {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 50px;
+            background: #4caf50; /* A vibrant green color */
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInOut 4s ease-in-out forwards;
+        }
+
+        /* Success icon inside the toast */
+        #toast i {
+            margin-right: 10px;
+            vertical-align: middle;
+            font-size: 20px;
+        }
+
+        /* Animation for fade-in and fade-out */
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            10%, 90% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+            /* Center align the main container */
+        .search {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Style the title */
+        h2.title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Center the product grid */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Aligns products to the center */
+            gap: 20px; /* Adds spacing between products */
+            width: 100%;
+        }
+
+        /* Center individual product */
+        .row > div {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 250px; /* Ensures consistent width */
+        }
+
+        /* Style images */
+        .row img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* Ensure "No image available" text aligns properly */
+        p {
+            text-align: center;
+            font-size: 14px;
+            color: gray;
+        }
+
+    </style>
+</head>
+
+<body>
+    {% load static %}
+    {% include 'navbar.html' %}
+    {% if messages %}
+        <div id="toast">
+            {% for message in messages %}
+                <div class="alert alert-success" style="color: green; font-weight: bold; margin: 10px 0;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Get the stored scroll position from localStorage
+            let savedScrollPosition = localStorage.getItem("productPageScroll");
+        
+            // Restore scroll position if available
+            if (savedScrollPosition) {
+                window.scrollTo(0, parseInt(savedScrollPosition));
+            }
+        
+            // Save the scroll position before leaving the page
+            window.addEventListener("beforeunload", function () {
+                localStorage.setItem("productPageScroll", window.scrollY);
+            });
+        });
+        
+            // JavaScript for showing the toast notification
+        const toast = document.getElementById('toast');
+        if (toast) {
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000); // Hide after 3 seconds
+        }
+    </script>
+    <!-- Product Page Wrapper -->
+    <div class="product-page">
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <form method="GET" action="{% url 'product' %}">
+                <input type="text" name="q" placeholder="Search products..." >
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="search"  style="text-align: center;">
+            {% if products %}
+                <h2 class="title">Search Result</h2>
+                <div class="row"  style="text-align: center;">
+                    {% for product in products %}
+                        <div style="text-align: center;">
+                            <a href="{% url 'product_details' product.id %}">
+                                {% if product.image %}
+                                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                                    
+                                {% else %}
+                                    <p>No image available</p>
+                                {% endif %}
+                                <h4>{{ product.name }}</h4>
+                                <p>Price: {{ product.price }}</p>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                {% if query %}
+                    <p>No products found for "{{ query }}".</p>
+                {% endif %}
+            {% endif %}
+        </div>
+        
+        <!-- Featured Products Section -->      
+
+        <!-- Latest Products Section -->
+        <div class="small-container">
+            <h2 class="title">Latest Products</h2>
+            <div class="row">
+                {% for product in latest_products %}
+                    <div class="col-10">
+                        {% if product.image %}
+                            <a href="{% url 'product_details' product.id %}">
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" width="200">
+                            </a>
+                        {% else %}
+                            <p>No image available</p>
+                        {% endif %}
+                        <h4>{{ product.name }}</h4>
+                        <p>${{ product.price }}</p>
+                        {% if not user.is_staff %}
+                            <div class="product-actions">
+                                <form action="{% url 'place_order' product.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button class="buy-now-btn">Buy</button>
+                                </form>
+                                <form action="{% url 'add_to_cart' product.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button class="add-to-cart-btn">Add To Cart</button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- All Products Section -->
+        <div class="small-container">
+            <h2 class="title">All Products</h2>
+            <div class="row">
+                {% for product in All_products %}
+                    <div class="col-4">
+                        {% if product.image %}
+                            <a href="{% url 'product_details' product.id %}">
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" width="200">
+                            </a>
+                        {% else %}
+                            <p>No image available</p>
+                        {% endif %}
+                        <h4>{{ product.name }}</h4>
+                        <p>${{ product.price }}</p>
+                        {% if not user.is_staff %}
+                            <div class="product-actions">
+                                <form action="{% url 'place_order' product.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button class="buy-now-btn">Buy</button>
+                                </form>
+                                <form action="{% url 'add_to_cart' product.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button class="add-to-cart-btn">Add To Cart</button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
